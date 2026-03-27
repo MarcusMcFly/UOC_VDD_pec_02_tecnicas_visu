@@ -1,0 +1,85 @@
+"NOMBRE DE LA SERIE",DPBFDCCHCDHGDTFIM.T.ES,DPBFDCCHCDHCCTFIM.T.ES,DPBFDCCHCDHNTTFIM.T.ES,DPBFDCCHCDHCHTFIM.T.ES,DPBFDCCHCDHAFTFIM.T.ES,DPBFDCCHCDHPETFIM.T.ES,DPBFDCCHCDHOFTFIM.T.ES
+"NÚMERO SECUENCIAL",1815411,1815403,2627270,2627268,1815387,1815427,1815419
+"ALIAS DE LA SERIE","PB_2_17B.1","PB_2_17B.2","PB_2_17B.3","PB_2_17B.4","PB_2_17B.5","PB_2_17B.6","PB_2_17B.7"
+"DESCRIPCIÓN DE LA SERIE","EPB. Ind. difusión. Contribución cambios demanda préstamos a hogares. Consumo. Necesidades financiación. Bienes consumo duradero","EPB. Ind. difusión. Contribución cambios demanda préstamos a hogares. Consumo. Necesidades financiación. Confianza consumidores","EPB. Ind. difusión. Contribución cambios demanda préstamos a hogares. Consumo. Necesidades financiación. Nivel general tipos","EPB. Ind. difusión. Contribución cambios demanda préstamos a hogares. Consumo. Necesidades financiación. Gasto consumo con hipoteca","EPB. Ind. difusión. Contribución cambios demanda préstamos a hogares. Consumo. Utilización otra financiación. Ahorro familias","EPB. Ind. difusión. Contribución cambios demanda préstamos a hogares. Consumo. Utilización otra financiación. Préstamos otras entidades","EPB. Ind. difusión. Contribución cambios demanda préstamos a hogares. Consumo. Utilización otra financiación. Otras fuentes"
+"DESCRIPCIÓN DE LAS UNIDADES","Unidades","Unidades","Promedio","Promedio","Unidades","Unidades","Unidades"
+"FRECUENCIA","TRIMESTRAL","TRIMESTRAL","TRIMESTRAL","TRIMESTRAL","TRIMESTRAL","TRIMESTRAL","TRIMESTRAL"
+"DIC 2002",-20.00,-15.00,"_","_",-10.00,0.00,0.00
+"MAR 2003",-10.00,-15.00,"_","_","...",0.00,0.00
+"JUN 2003",-10.00,-10.00,"_","_","...",0.00,-5.00
+"SEP 2003",-10.00,-5.00,"_","_","...",0.00,0.00
+"DIC 2003",0.00,5.00,"_","_","...",0.00,0.00
+"MAR 2004",5.00,5.00,"_","_","...",0.00,0.00
+"JUN 2004",5.00,5.00,"_","_","...",5.00,0.00
+"SEP 2004",10.00,-5.00,"_","_","...",5.00,0.00
+"DIC 2004",5.00,5.00,"_","_","...",5.00,0.00
+"MAR 2005",-5.00,5.00,"_","_","...",0.00,0.00
+"JUN 2005",0.00,10.00,"_","_","...",0.00,0.00
+"SEP 2005",10.00,15.00,"_","_","...",0.00,0.00
+"DIC 2005",6.25,18.75,"_","_","...",0.00,0.00
+"MAR 2006",15.00,5.00,"_","_","...",0.00,0.00
+"JUN 2006",30.00,5.00,"_","_","...",0.00,0.00
+"SEP 2006",10.00,5.00,"_","_","...",0.00,0.00
+"DIC 2006",10.00,0.00,"_","_","...",-5.00,0.00
+"MAR 2007",0.00,0.00,"_","_","...",0.00,0.00
+"JUN 2007",-10.00,-10.00,"_","_","...",0.00,0.00
+"SEP 2007",-10.00,-10.00,"_","_","...",0.00,0.00
+"DIC 2007",-15.00,-30.00,"_","_","...",-5.00,0.00
+"MAR 2008",-35.00,-50.00,"_","_","...",-15.00,-5.00
+"JUN 2008",-50.00,-55.00,"_","_","...",-10.00,0.00
+"SEP 2008",-60.00,-60.00,"_","_","...",-5.00,-5.00
+"DIC 2008",-55.00,-55.00,"_","_","...",-5.00,-10.00
+"MAR 2009",-45.00,-40.00,"_","_","...",-5.00,0.00
+"JUN 2009",-35.00,-30.00,"_","_","...",0.00,0.00
+"SEP 2009",-10.00,-15.00,"_","_","...",0.00,0.00
+"DIC 2009",-10.00,-15.00,"_","_","...",0.00,0.00
+"MAR 2010",5.00,-10.00,"_","_","...",0.00,0.00
+"JUN 2010",5.00,-5.00,"_","_","...",0.00,0.00
+"SEP 2010",-5.00,-5.00,"_","_","...",0.00,0.00
+"DIC 2010",-10.00,-10.00,"_","_","...",0.00,0.00
+"MAR 2011",-15.00,-20.00,"_","_","...",0.00,0.00
+"JUN 2011",-10.00,-10.00,"_","_","...",-5.00,0.00
+"SEP 2011",-15.00,-15.00,"_","_","...",-5.00,0.00
+"DIC 2011",-15.00,-15.00,"_","_","...",-5.00,0.00
+"MAR 2012",-15.00,-20.00,"_","_","...",0.00,-5.00
+"JUN 2012",-15.00,-15.00,"_","_","...",-5.00,-5.00
+"SEP 2012",-15.00,-15.00,"_","_","...",-5.00,-5.00
+"DIC 2012",-15.00,-15.00,"_","_","...",-5.00,-10.00
+"MAR 2013",-20.00,-15.00,"_","_","...",-5.00,-5.00
+"JUN 2013",-5.00,-10.00,"_","_","...",0.00,0.00
+"SEP 2013",-5.00,-5.00,"_","_","...",0.00,0.00
+"DIC 2013",5.00,10.00,"_","_","...",0.00,0.00
+"MAR 2014",15.00,5.00,"_","_","...",0.00,0.00
+"JUN 2014",25.00,20.00,"_","_","...",0.00,0.00
+"SEP 2014",20.00,15.00,"_","_","...",0.00,0.00
+"DIC 2014",25.00,15.00,"_","_","...",0.00,0.00
+"MAR 2015",15.00,15.00,5.00,0.00,-5.00,0.00,-5.00
+"JUN 2015",25.00,30.00,15.00,0.00,0.00,0.00,0.00
+"SEP 2015",20.00,20.00,10.00,0.00,0.00,0.00,0.00
+"DIC 2015",25.00,25.00,15.00,0.00,0.00,0.00,0.00
+"MAR 2016",15.00,15.00,5.00,0.00,-5.00,-5.00,0.00
+"JUN 2016",15.00,5.00,10.00,0.00,-5.00,-5.00,0.00
+"SEP 2016",5.00,0.00,10.00,0.00,-5.00,-10.00,0.00
+"DIC 2016",5.00,15.00,15.00,0.00,-5.00,-10.00,0.00
+"MAR 2017",10.00,10.00,10.00,0.00,-5.00,-10.00,0.00
+"JUN 2017",15.00,15.00,15.00,0.00,-10.00,-10.00,-5.00
+"SEP 2017",15.00,15.00,10.00,0.00,-5.00,-5.00,0.00
+"DIC 2017",15.00,10.00,10.00,0.00,-10.00,-10.00,-5.00
+"MAR 2018",20.00,20.00,15.00,0.00,-10.00,-10.00,-5.00
+"JUN 2018",25.00,25.00,20.00,0.00,-5.00,0.00,0.00
+"SEP 2018",20.00,15.00,20.00,0.00,0.00,0.00,0.00
+"DIC 2018",5.00,5.00,15.00,0.00,-5.00,-5.00,-5.00
+"MAR 2019",-5.00,0.00,5.00,0.00,-5.00,-10.00,-5.00
+"JUN 2019",-5.00,0.00,0.00,0.00,0.00,-5.00,0.00
+"SEP 2019",-5.00,-5.00,0.00,0.00,0.00,-5.00,0.00
+"DIC 2019",-5.00,0.00,0.00,0.00,-5.00,-5.00,-5.00
+"MAR 2020",-20.00,-20.00,0.00,0.00,-5.00,-5.00,-5.00
+"JUN 2020",-65.00,-85.00,0.00,0.00,0.00,0.00,0.00
+"SEP 2020",-5.00,-20.00,0.00,0.00,0.00,0.00,0.00
+"DIC 2020",-5.00,-5.00,0.00,0.00,0.00,0.00,0.00
+"MAR 2021",-5.00,-10.00,0.00,0.00,0.00,0.00,0.00
+"JUN 2021",15.00,20.00,5.00,0.00,-5.00,0.00,0.00
+"SEP 2021",0.00,5.00,0.00,0.00,0.00,0.00,0.00
+"DIC 2021",5.00,5.00,0.00,0.00,0.00,0.00,0.00
+"FUENTE","Banco de España","Banco de España","Banco de España","Banco de España","Banco de España","Banco de España","Banco de España"
+"NOTAS","El índice de difusión es el porcentaje de entidades para las que el factor ha contribuido al endurecimiento de la oferta (o a la expansión de la demanda), menos porcentaje de entidades que han señalado un efecto contrario. Ponderando por 1 las variaciones considerables y por 1/2 las variaciones de menor cuantía.","El índice de difusión es el porcentaje de entidades para las que el factor ha contribuido al endurecimiento de la oferta (o a la expansión de la demanda), menos porcentaje de entidades que han señalado un efecto contrario. Ponderando por 1 las variaciones considerables y por 1/2 las variaciones de menor cuantía.","El índice de difusión es el porcentaje de entidades para las que el factor ha contribuido al endurecimiento de la oferta (o a la expansión de la demanda), menos porcentaje de entidades que han señalado un efecto contrario. Ponderando por 1 las variaciones considerables y por 1/2 las variaciones de menos cuantía.","El índice de difusión es el porcentaje de entidades para las que el factor ha contribuido al endurecimiento de la oferta (o a la expansión de la demanda), menos porcentaje de entidades que han señalado un efecto contrario. Ponderando por 1 las variaciones considerables y por 1/2 las variaciones de menos cuantía.","El índice de difusión es el porcentaje de entidades para las que el factor ha contribuido al endurecimiento de la oferta (o a la expansión de la demanda), menos porcentaje de entidades que han señalado un efecto contrario. Ponderando por 1 las variaciones considerables y por 1/2 las variaciones de menor cuantía.","El índice de difusión es el porcentaje de entidades para las que el factor ha contribuido al endurecimiento de la oferta (o a la expansión de la demanda), menos porcentaje de entidades que han señalado un efecto contrario. Ponderando por 1 las variaciones considerables y por 1/2 las variaciones de menor cuantía.","El índice de difusión es el porcentaje de entidades para las que el factor ha contribuido al endurecimiento de la oferta (o a la expansión de la demanda), menos porcentaje de entidades que han señalado un efecto contrario. Ponderando por 1 las variaciones considerables y por 1/2 las variaciones de menor cuantía."

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estructura base de visualizaciones</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <style>
+    :root {
+      --card: #ffffff;
+      --line: #d9d2c3;
+      --text: #1f2933;
+      --muted: #52606d;
+      --accent: #b85c38;
+      --bg: #f7f2e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(180deg, #f3efe6 0%, #fbfaf7 100%);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+    }
+
+    .intro {
+      max-width: 820px;
+      margin: 0 0 28px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .datasets {
+      margin: 0 0 28px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .datasets h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .datasets ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .dataset-note {
+      margin-top: 16px;
+      padding: 16px;
+      border-left: 4px solid var(--accent);
+      background: #fcf7f1;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .dataset-note p {
+      margin: 0 0 12px;
+    }
+
+    .dataset-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .dataset-note a {
+      color: var(--accent);
+    }
+
+    .chart-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .references {
+      margin-top: 28px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .references h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .references ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .references a {
+      color: var(--accent);
+    }
+
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(31, 41, 51, 0.06);
+    }
+
+    .chart-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+
+    .chart-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .stacked-shell {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #fffdfa 0%, var(--bg) 100%);
+      padding: 14px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      border: 1px solid rgba(31, 41, 51, 0.18);
+      flex: 0 0 auto;
+    }
+
+    .chart-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    svg {
+      display: block;
+    }
+
+    .axis-label,
+    .tick-label {
+      fill: var(--muted);
+      font-size: 12px;
+      font-family: Arial, sans-serif;
+    }
+
+    .grid-line {
+      stroke: #ddd4c3;
+      stroke-width: 1;
+    }
+
+    .zero-line {
+      stroke: #6b7280;
+      stroke-width: 1.5;
+    }
+
+    .bar-segment {
+      opacity: 0.94;
+      transition: opacity 0.15s ease;
+    }
+
+    .bar-segment:hover {
+      opacity: 1;
+    }
+
+    .source-note,
+    .status {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .status {
+      margin-top: 10px;
+      min-height: 1.4em;
+    }
+
+    .chart-placeholder {
+      min-height: 220px;
+      border: 1px dashed var(--accent);
+      background: linear-gradient(135deg, rgba(184, 92, 56, 0.08), rgba(184, 92, 56, 0.02));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .flourish-embed {
+      width: 100%;
+      min-height: 420px;
+    }
+
+    .plotly-shell {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #fffdfa 0%, var(--bg) 100%);
+      padding: 14px;
+    }
+
+    .plotly-chart {
+      width: 100%;
+      min-height: 520px;
+    }
+
+    .tooltip {
+      position: fixed;
+      z-index: 10;
+      pointer-events: none;
+      background: rgba(24, 31, 38, 0.96);
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font: 12px/1.35 Arial, sans-serif;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      max-width: 240px;
+    }
+
+    code {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+    <main class="page">
+    <h1>Visualización de datos - PEC2</h1>
+
+    <section class="datasets">
+      <h2>Datasets esperados en la carpeta <code>datasets/</code></h2>
+      <ul>
+        <li><code>datasets/stacked-bar-pb_2_17b.csv</code> para el Stacked Bar Graph</li>
+        <li><code>datasets/mental_health_streamgraph_ready.csv</code> para el Stream Graph</li>
+        <li><code>datasets/violin_delay_metrics_long.csv</code> para el Violin Plot</li>
+      </ul>
+
+      
+    </section>
+
+    <section class="chart-grid">
+      <article class="chart-card">
+        <h2>1. Stacked Bar Graph</h2>
+        <p>
+          Visualizacion de barras apiladas basada en
+          <code>datasets/stacked-bar-pb_2_17b.csv</code>. Para mantener todas las series
+          comparables, el grafico usa la parte del dataset desde <strong>MAR 2015</strong>,
+          momento en el que ya aparecen los siete factores con valores observables.
+        </p>
+        <p>
+          Este dataset procede del <strong>Banco de Espana</strong> y ha sido descargado
+          desde su pagina de estadisticas:
+          <a href="https://www.bde.es/webbe/es/estadisticas/recursos/descargas-completas.html" target="_blank" rel="noreferrer">
+            https://www.bde.es/webbe/es/estadisticas/recursos/descargas-completas.html
+          </a>, en la seccion <strong>"Encuesta sobre Prestamos Bancarios"</strong>.
+        </p>
+        <p>
+          La encuesta se realiza <strong>trimestralmente a los principales bancos</strong>
+          y recoge, mediante una <strong>encuesta cualitativa</strong>, su percepcion sobre
+          cambios en la oferta y la demanda de credito. Los resultados se publican como
+          <strong>indices de difusion</strong>, que indican si mas entidades perciben
+          aumentos o disminuciones en determinados factores.
+        </p>
+        <p>
+          Esta encuesta forma parte del sistema coordinado por el
+          <strong>European Central Bank</strong> denominado
+          <strong>Bank Lending Survey (BLS)</strong>, utilizado para analizar la evolucion
+          del credito en la zona euro.
+        </p>
+
+        <div class="stacked-shell">
+          <div id="stacked-bar-legend" class="legend"></div>
+          <div class="chart-scroll">
+            <svg id="stacked-bar-chart" width="1080" height="520" role="img" aria-label="Grafico de barras apiladas sobre demanda de prestamos a hogares para consumo"></svg>
+          </div>
+          <div id="stacked-bar-status" class="status">Cargando dataset...</div>
+        </div>
+
+        <p class="source-note">
+          El CSV incluye varias filas iniciales de metadatos y termina con filas de fuente
+          y notas. El script filtra esas lineas, convierte la parte trimestral a datos
+          numericos y separa contribuciones positivas y negativas alrededor de una linea cero.
+        </p>
+      </article>
+
+      <article class="chart-card">
+        <h2>2. Stream Graph</h2>
+        <p>
+          Visualizacion embebida con Flourish para el stream graph. Este dataset esta
+          obtenido de <strong>Zenodo.org</strong>:
+          <a href="https://zenodo.org/records/5793973" target="_blank" rel="noreferrer">
+            https://zenodo.org/records/5793973
+          </a>.
+          DOI:
+          <a href="https://doi.org/10.1101/2021.11.26.21266896" target="_blank" rel="noreferrer">
+            https://doi.org/10.1101/2021.11.26.21266896
+          </a>
+        </p>
+        <p>
+          El conjunto de datos analiza la salud mental de la poblacion general en Reino
+          Unido y Alemania mediante encuestas online realizadas en cuatro momentos clave
+          entre 2020 y 2021. Se trata de un diseno longitudinal con cohortes
+          independientes, basado en un muestreo no probabilistico tipo snowball sampling.
+        </p>
+        <p>
+          La recogida de datos se llevo a cabo mediante cuestionarios bilingues
+          (aleman e ingles) implementados en la herramienta EvaSys. La primera oleada,
+          realizada tras los confinamientos iniciales, incluia evaluacion de cambios
+          subjetivos en el malestar psicologico y tenia mayor duracion.
+        </p>
+        <p>
+          Las tres oleadas posteriores fueron mas breves al excluir este componente.
+          El estudio permite analizar la evolucion temporal del impacto psicologico de la
+          COVID-19.
+        </p>
+        <p>
+          El dataset descargado <code>COVID19_MH_all_raw.csv</code> se ha transformado
+          para adaptarlo a una serie temporal para stream graph, generando primero
+          <code>mental_health_clean_full.csv</code> y posteriormente, tras seleccionar los
+          valores necesarios para la visualizacion, <code>mental_health_streamgraph_ready.csv</code>.
+        </p>
+        <div class="flourish-embed flourish-chart" data-src="visualisation/28266740">
+          <script src="https://public.flourish.studio/resources/embed.js"></script>
+          <noscript>
+            <img src="https://public.flourish.studio/visualisation/28266740/thumbnail" width="100%" alt="chart visualization" />
+          </noscript>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <h2>3. Violin Plot</h2>
+        <p>
+          Visualizacion tipo violin plot basada en
+          <code>datasets/violin_delay_metrics_long.csv</code>, donde cada violin representa
+          la distribucion de valores de una metrica de delay.
+        </p>
+        <p>
+          Este dataset se obtuvo de <strong>Zenodo.org</strong>:
+          <a href="https://zenodo.org/records/5774645" target="_blank" rel="noreferrer">https://zenodo.org/records/5774645</a>
+          (DOI:
+          <a href="https://doi.org/10.5281/zenodo.5774645" target="_blank" rel="noreferrer">10.5281/zenodo.5774645</a>).
+          Corresponde a <strong>HowFaster.NET – Global Ranks (Edition 2, octubre 2020)</strong>,
+          que contiene mediciones globales del rendimiento de Internet (países, regiones, ciudades)
+          basadas en datos reales de rutas de red. Cada registro representa una entidad
+          (por ejemplo, un país) y recoge estadísticas agregadas de conectividad como
+          latencia (delay), número de saltos (hops), etc. En el CSV se muestran latencias
+          agregadas de origen, destino y su suma.
+        </p>
+        <div class="plotly-shell">
+          <div id="violin-plot-chart" class="plotly-chart"></div>
+          <div id="violin-status" class="status">Cargando violin plot...</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="references">
+      <h2>Referencias tecnicas</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" target="_blank" rel="noreferrer">https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/SVG" target="_blank" rel="noreferrer">https://developer.mozilla.org/en-US/docs/Web/SVG</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/createElementNS" target="_blank" rel="noreferrer">https://developer.mozilla.org/en-US/docs/Web/API/Document/createElementNS</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" aria-hidden="true"></div>
+
+  <script>
+    const datasetFiles = {
+      stackedBar: "datasets/stacked-bar-pb_2_17b.csv",
+      streamGraph: "datasets/mental_health_streamgraph_ready.csv",
+      violinPlot: "datasets/violin_delay_metrics_long.csv"
+    };
+
+    const stackedSeries = [
+      { key: 1, label: "Bienes de consumo duradero", color: "#355c7d" },
+      { key: 2, label: "Confianza de consumidores", color: "#c06c84" },
+      { key: 3, label: "Nivel general de tipos", color: "#f67280" },
+      { key: 4, label: "Gasto de consumo con hipoteca", color: "#f8b195" },
+      { key: 5, label: "Ahorro de las familias", color: "#6c9a8b" },
+      { key: 6, label: "Prestamos de otras entidades", color: "#b7b35c" },
+      { key: 7, label: "Otras fuentes de financiacion", color: "#7d5a50" }
+    ];
+
+    const svg = document.getElementById("stacked-bar-chart");
+    const legend = document.getElementById("stacked-bar-legend");
+    const status = document.getElementById("stacked-bar-status");
+    const tooltip = document.getElementById("tooltip");
+    const violinStatus = document.getElementById("violin-status");
+    const svgNS = "http://www.w3.org/2000/svg";
+
+    buildLegend();
+    renderStackedBarChart();
+    renderViolinPlot();
+
+    function buildLegend() {
+      legend.innerHTML = "";
+
+      stackedSeries.forEach((series) => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `
+          <span class="legend-color" style="background:${series.color}"></span>
+          <span>${series.label}</span>
+        `;
+        legend.appendChild(item);
+      });
+    }
+
+    async function renderStackedBarChart() {
+      try {
+        const response = await fetch(datasetFiles.stackedBar);
+        if (!response.ok) {
+          throw new Error(`No se pudo cargar el archivo (${response.status})`);
+        }
+
+        const csvText = await response.text();
+        const rows = parseBancoEspanaCsv(csvText);
+        const filteredRows = rows.filter((row) => row.periodIndex >= quarterIndex("MAR 2015"));
+
+        if (!filteredRows.length) {
+          throw new Error("No hay filas trimestrales validas para representar.");
+        }
+
+        drawStackedBar(filteredRows);
+        status.textContent = `Mostrando ${filteredRows.length} trimestres desde MAR 2015 hasta DIC 2021.`;
+      } catch (error) {
+        status.textContent = `Error al cargar el stacked bar: ${error.message}`;
+      }
+    }
+
+    function parseBancoEspanaCsv(text) {
+      const lines = text
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      const dataLines = lines.filter((line) => {
+        if (!line.startsWith('"')) {
+          return false;
+        }
+
+        const label = line.slice(1, 9);
+        return /^(MAR|JUN|SEP|DIC) \d{4}$/.test(label);
+      });
+
+      return dataLines
+        .map(parseCsvLine)
+        .map((columns) => {
+          const quarter = columns[0];
+          const values = stackedSeries.map((series) => parseBancoEspanaValue(columns[series.key]));
+          return {
+            quarter,
+            values,
+            periodIndex: quarterIndex(quarter)
+          };
+        })
+        .filter((row) => row.values.every((value) => Number.isFinite(value)));
+    }
+
+    function parseCsvLine(line) {
+      const values = [];
+      let current = "";
+      let insideQuotes = false;
+
+      for (let index = 0; index < line.length; index += 1) {
+        const char = line[index];
+
+        if (char === '"') {
+          if (insideQuotes && line[index + 1] === '"') {
+            current += '"';
+            index += 1;
+          } else {
+            insideQuotes = !insideQuotes;
+          }
+        } else if (char === "," && !insideQuotes) {
+          values.push(current);
+          current = "";
+        } else {
+          current += char;
+        }
+      }
+
+      values.push(current);
+      return values;
+    }
+
+    function parseBancoEspanaValue(rawValue) {
+      if (rawValue == null) {
+        return NaN;
+      }
+
+      const cleaned = rawValue.replace(/"/g, "").trim();
+      if (cleaned === "_" || cleaned === "..." || cleaned === "") {
+        return NaN;
+      }
+
+      return Number.parseFloat(cleaned);
+    }
+
+    function quarterIndex(label) {
+      const [quarterCode, yearText] = label.split(" ");
+      const year = Number.parseInt(yearText, 10);
+      const quarterMap = { MAR: 0, JUN: 1, SEP: 2, DIC: 3 };
+      return year * 4 + quarterMap[quarterCode];
+    }
+
+    function drawStackedBar(rows) {
+      const width = Number(svg.getAttribute("width"));
+      const height = Number(svg.getAttribute("height"));
+      const margin = { top: 22, right: 20, bottom: 88, left: 72 };
+      const innerWidth = width - margin.left - margin.right;
+      const innerHeight = height - margin.top - margin.bottom;
+      const step = innerWidth / rows.length;
+      const barWidth = Math.max(14, step * 0.72);
+
+      const totals = rows.map((row) => {
+        const positive = row.values.filter((value) => value > 0).reduce((sum, value) => sum + value, 0);
+        const negative = row.values.filter((value) => value < 0).reduce((sum, value) => sum + value, 0);
+        return { positive, negative };
+      });
+
+      const maxPositive = Math.max(...totals.map((item) => item.positive), 0);
+      const minNegative = Math.min(...totals.map((item) => item.negative), 0);
+      const domainMax = Math.max(Math.abs(minNegative), Math.abs(maxPositive));
+      const yMin = -domainMax;
+      const yMax = domainMax;
+
+      svg.innerHTML = "";
+
+      for (let tickValue = yMin; tickValue <= yMax; tickValue += 25) {
+        if (tickValue === 0) {
+          continue;
+        }
+
+        const y = yScale(tickValue, yMin, yMax, innerHeight, margin.top);
+        svg.appendChild(createLine(margin.left, y, width - margin.right, y, "grid-line"));
+        svg.appendChild(createText(margin.left - 10, y + 4, String(tickValue), "tick-label", "end"));
+      }
+
+      const zeroY = yScale(0, yMin, yMax, innerHeight, margin.top);
+      svg.appendChild(createLine(margin.left, zeroY, width - margin.right, zeroY, "zero-line"));
+      svg.appendChild(createText(margin.left - 10, zeroY + 4, "0", "tick-label", "end"));
+
+      rows.forEach((row, rowIndex) => {
+        const x = margin.left + rowIndex * step + (step - barWidth) / 2;
+        let positiveCursor = 0;
+        let negativeCursor = 0;
+
+        row.values.forEach((value, seriesIndex) => {
+          if (value === 0) {
+            return;
+          }
+
+          let rectY;
+          let rectHeight;
+
+          if (value > 0) {
+            const start = positiveCursor;
+            const end = positiveCursor + value;
+            rectY = yScale(end, yMin, yMax, innerHeight, margin.top);
+            rectHeight = yScale(start, yMin, yMax, innerHeight, margin.top) - rectY;
+            positiveCursor = end;
+          } else {
+            const start = negativeCursor;
+            const end = negativeCursor + value;
+            rectY = yScale(start, yMin, yMax, innerHeight, margin.top);
+            rectHeight = yScale(end, yMin, yMax, innerHeight, margin.top) - rectY;
+            negativeCursor = end;
+          }
+
+          const rect = document.createElementNS(svgNS, "rect");
+          rect.setAttribute("x", x);
+          rect.setAttribute("y", rectY);
+          rect.setAttribute("width", barWidth);
+          rect.setAttribute("height", Math.max(rectHeight, 1));
+          rect.setAttribute("fill", stackedSeries[seriesIndex].color);
+          rect.setAttribute("class", "bar-segment");
+          rect.dataset.label = stackedSeries[seriesIndex].label;
+          rect.dataset.value = value.toFixed(2);
+          rect.dataset.quarter = row.quarter;
+          rect.addEventListener("mousemove", showTooltip);
+          rect.addEventListener("mouseleave", hideTooltip);
+          svg.appendChild(rect);
+        });
+
+        const label = createText(x + barWidth / 2, height - 56, row.quarter, "tick-label", "end");
+        label.setAttribute("transform", `rotate(-45 ${x + barWidth / 2} ${height - 56})`);
+        svg.appendChild(label);
+      });
+
+      svg.appendChild(createText(width / 2, height - 14, "Trimestres", "axis-label", "middle"));
+      const yAxisLabel = createText(20, margin.top + innerHeight / 2, "Indice de difusion", "axis-label", "middle");
+      yAxisLabel.setAttribute("transform", `rotate(-90 20 ${margin.top + innerHeight / 2})`);
+      svg.appendChild(yAxisLabel);
+    }
+
+    function yScale(value, domainMin, domainMax, innerHeight, top) {
+      const ratio = (value - domainMin) / (domainMax - domainMin);
+      return top + innerHeight - ratio * innerHeight;
+    }
+
+    function createLine(x1, y1, x2, y2, className) {
+      const line = document.createElementNS(svgNS, "line");
+      line.setAttribute("x1", x1);
+      line.setAttribute("y1", y1);
+      line.setAttribute("x2", x2);
+      line.setAttribute("y2", y2);
+      line.setAttribute("class", className);
+      return line;
+    }
+
+    function createText(x, y, value, className, anchor) {
+      const text = document.createElementNS(svgNS, "text");
+      text.setAttribute("x", x);
+      text.setAttribute("y", y);
+      text.setAttribute("class", className);
+      text.setAttribute("text-anchor", anchor);
+      text.textContent = value;
+      return text;
+    }
+
+    function showTooltip(event) {
+      const { quarter, label, value } = event.target.dataset;
+      tooltip.innerHTML = `<strong>${quarter}</strong><br>${label}: ${value}`;
+      tooltip.style.left = `${event.clientX + 14}px`;
+      tooltip.style.top = `${event.clientY + 14}px`;
+      tooltip.style.opacity = "1";
+      tooltip.setAttribute("aria-hidden", "false");
+    }
+
+    function hideTooltip() {
+      tooltip.style.opacity = "0";
+      tooltip.setAttribute("aria-hidden", "true");
+    }
+
+    async function renderViolinPlot() {
+      try {
+        const response = await fetch(datasetFiles.violinPlot);
+        if (!response.ok) {
+          throw new Error(`No se pudo cargar el archivo (${response.status})`);
+        }
+
+        const csvText = await response.text();
+        const data = parseSimpleCsv(csvText);
+        const metrics = [...new Set(data.map((row) => row.metric))];
+
+        const traces = metrics.map((metric) => {
+          const filtered = data.filter((row) => row.metric === metric);
+          return {
+            y: filtered.map((row) => Number.parseFloat(row.value)),
+            name: metric,
+            type: "violin",
+            box: { visible: true },
+            meanline: { visible: true },
+            points: "all",
+            jitter: 0.08,
+            pointpos: 0,
+            marker: { size: 6, opacity: 0.7 },
+            line: { width: 1.2 }
+          };
+        });
+
+        Plotly.newPlot("violin-plot-chart", traces, {
+          title: "Delay metrics distribution",
+          paper_bgcolor: "rgba(0,0,0,0)",
+          plot_bgcolor: "#fffdfa",
+          margin: { t: 56, r: 24, b: 56, l: 68 },
+          yaxis: { title: "Value", zeroline: false },
+          xaxis: { title: "Metric" },
+          font: { family: "Arial, sans-serif", color: "#52606d" }
+        }, {
+          responsive: true,
+          displayModeBar: false
+        });
+
+        violinStatus.textContent = `Mostrando ${metrics.length} metricas a partir de ${data.length} registros.`;
+      } catch (error) {
+        violinStatus.textContent = `Error al cargar el violin plot: ${error.message}`;
+      }
+    }
+
+    function parseSimpleCsv(text) {
+      const lines = text
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      const [headerLine, ...rows] = lines;
+      const headers = headerLine.split(",");
+
+      return rows.map((line) => {
+        const values = line.split(",");
+        return headers.reduce((result, header, index) => {
+          result[header] = values[index];
+          return result;
+        }, {});
+      });
+    }
+  </script>
+</body>
+</html>
